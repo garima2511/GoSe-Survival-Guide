@@ -1,7 +1,35 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+
+const members = [
+    "S.coups",
+    "Jeonghan",
+    "Joshua",
+    "Jun",  
+    "Hoshi",
+    "Wonwoo",
+    "Woozi",
+    "DK",
+    "Mingyu",
+    "The8",
+    "Seungkwan",
+    "Vernon",
+    "Dino",
+];
+
 export default function ChaosPage() {
-  return (
-    <main className="min-h-screen bg-black text-white p-10">
+    const [selectedMember, setSelectedMember] = useState<string | null>(null);
+    
+    const pickRandomMember = () => {
+        const randomIndex = Math.floor(Math.random() * members.length);
+        setSelectedMember(members[randomIndex]);
+    };
+    
+    return (
+    
+    <main className="relative isolate min-h-screen overflow-hidden bg-black p-5 text-white md:p-10">
         <div className="mb-10">
             <Link
               href="/"
@@ -93,6 +121,43 @@ export default function ChaosPage() {
         <p className="text-center text-gray-400 mt-4">
             Survival probability: unknown 😭
         </p>
+
+        {/* Random Member Generator */}
+        
+        <div className="relative z-10 mt-12 mx-auto max-w-xl rounded-3xl border border-[#F7CAC9]/30 bg-[#11111a] p-8 text-center shadow-xl">
+        
+        <h2 className="text-3xl font-bold text-[#F7CAC9]">
+            🎲 Who's Causing Chaos Today?
+        </h2>
+        
+        <p className="mt-3 text-gray-400">
+            Let fate decide which SEVENTEEN member you're dealing with.
+        </p>
+        
+        <button
+        onClick={pickRandomMember}
+        className="mt-8 rounded-full bg-gradient-to-r from-[#F7CAC9] to-[#91A8D0] px-8 py-3 font-bold text-black transition hover:scale-105"
+        >
+            Pick a Member! 😈
+        </button>
+        
+        {selectedMember && (
+            <div className="mt-8 rounded-2xl bg-black/50 p-6">
+                <p className="text-sm text-gray-400">
+                    YOUR CHAOS PARTNER IS...
+                </p>
+                
+                <h3 className="mt-3 text-4xl font-extrabold text-[#91A8D0]">
+                    {selectedMember}
+                </h3>
+                
+                <p className="mt-3 text-gray-400">
+                    Good luck. You're going to need it. 😭
+                </p>
+            </div>
+        )}
+
+        </div>
 
     </main>
   );
