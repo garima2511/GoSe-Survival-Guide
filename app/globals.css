@@ -9,6 +9,7 @@
   --border-color: #91A8D0;
   --accent-pink: #F7CAC9;
   --accent-blue: #91A8D0;
+  --muted: #a1a1aa;
 }
 
 /* LIGHT MODE */
@@ -20,6 +21,7 @@
   --border-color: #91A8D0;
   --accent-pink: #e9a9b5;
   --accent-blue: #718dbb;
+  --muted: #777386;
 }
 
 @theme inline {
@@ -39,4 +41,17 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Theme-aware card styles */
+
+.theme-card {
+  background-color: var(--card-background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-muted {
+  color: var(--muted);
+  transition: color 0.3s ease;
 }

@@ -17,7 +17,7 @@ export default function Home() {
           "linear-gradient(to bottom right, var(--background), var(--card-background), var(--background))",
         color: "var(--foreground)",
       }}
-    ">
+    >
 
     {/* Background Effects */}
     
@@ -106,7 +106,7 @@ export default function Home() {
 
         </div>
 
-        <p className="tracking-[0.4em] text-sm text-gray-400 mt-4">
+        <p className="tracking-[0.4em] text-sm theme-muted mt-4">
           SEVENTEEN EDITION
         </p>
 
@@ -116,64 +116,47 @@ export default function Home() {
         </p>
 
       </section>
-
-
+      
       {/* Warning Card */}
-      <section className=" rounded-[30px]
-      border
-     border-[#F7CAC9]/50
-      p-8
-      shadow-[0_0_40px_rgba(145,168,208,0.25)]
-      transition-all duration-300
-      "
-      style={{
-        background: "linear-gradient(to right, var(--card-background), var(--background))",
-      color: "var(--foreground)",
-      }}
-      >
 
-        <div
-          className="
-          rounded-[30px]
-          border
-          border-[#F7CAC9]/50
-          p-8
-          bg-gradient-to-r
-          from-[#11111a]
-          to-[#0b1224]
-          shadow-[0_0_40px_rgba(145,168,208,0.25)]
-        "
-        >
+<section className="
+  max-w-6xl
+  mx-auto
+  mt-14
+  rounded-[30px]
+  border
+  border-[#F7CAC9]/50
+  p-8
+  shadow-[0_0_40px_rgba(145,168,208,0.25)]
+  transition-all duration-300
+"
+style={{
+  background: "linear-gradient(to right, var(--card-background), var(--background))",
+  color: "var(--foreground)",
+}}>
 
-          <h2 className="text-4xl font-bold text-[#F7CAC9]">
-            ⚠ WARNING
-          </h2>
-          
-          <p className="text-sm theme-muted mt-2 italic">
-            Side effects may include becoming emotionally attached.
-          </p>
+  <h2 className="text-4xl font-bold text-[#F7CAC9]">
+    ⚠ WARNING
+  </h2>
 
-          <p className="mt-5 text-lg">
-            This guide cannot protect you from :
-          </p>
+  <p className="text-sm theme-muted mt-2 italic">
+    Side effects may include becoming emotionally attached.
+  </p>
 
-          <ul className="mt-6 space-y-5 text-lg">
+  <p className="mt-5 text-lg">
+    This guide cannot protect you from:
+  </p>
 
-            <li> ➡️ Unexpected betrayal.</li>
+  <ul className="mt-6 space-y-5 text-lg">
+    <li>➡️ Unexpected betrayal.</li>
+    <li>➡️ Suspicious game behavior.</li>
+    <li>➡️ Loud screaming.</li>
+    <li>➡️ Secondhand embarrassment.</li>
+    <li>➡️ Emotional attachment.</li>
+  </ul>
 
-            <li> ➡️ Suspicious game behavior.</li>
+</section>
 
-            <li> ➡️ Loud screaming.</li>
-
-            <li> ➡️ Secondhand embarrassment.</li>
-
-            <li> ➡️ Emotional attachment.</li>
-
-          </ul>
-
-        </div>
-
-      </section>
 
 
       {/* Button */}
@@ -539,7 +522,7 @@ export default function Home() {
 
       <footer className="mt-20 border-t border-white/10 pt-8">
 
-        <div className="flex flex-col md:flex-row gap-3 text-center md:text-left justify-between text-gray-500">
+        <div className="flex flex-col md:flex-row gap-3 text-center md:text-left justify-between theme-muted">
 
           <p>SEVENTEEN</p>
 
