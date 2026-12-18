@@ -30,6 +30,13 @@ const chaosMessages = [
   "The chaos department has selected you.",
   "Stay calm. Actually, never mind.",
   "CARAT survival skills: ACTIVATED. 🫡",
+  "Good luck. You're going to need it. 😭",
+  "Brace yourself. The chaos is coming.",
+  "Remember, it's all in good fun. Or is it? 😈",
+  "Chaos is a ladder. And you're climbing it.",     
+  "The chaos generator has spoken. Obey.",
+  "You can't escape the chaos. It's everywhere.",
+  "The chaos department has a special message for you: survive.",   
 ];
 
 export default function ChaosPage() {
