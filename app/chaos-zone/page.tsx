@@ -41,10 +41,15 @@ const chaosMessages = [
 
 export default function ChaosPage() {
     const [selectedMember, setSelectedMember] = useState<string | null>(null);
+
+    const [selectedMessage, setSelectedMessage] = useState("");
     
     const pickRandomMember = () => {
         const randomIndex = Math.floor(Math.random() * members.length);
+        const randomMessageIndex = Math.floor(Math.random() * chaosMessages.length);
+        
         setSelectedMember(members[randomIndex]);
+        setSelectedMessage(chaosMessages[randomMessageIndex]);
     };
     
     return (
@@ -172,7 +177,7 @@ export default function ChaosPage() {
                 </h3>
                 
                 <p className="mt-3 text-gray-400">
-                    Good luck. You're going to need it. 😭
+                    {selectedMessage}
                 </p>
             </div>
         )}
