@@ -19,6 +19,19 @@ const members = [
     "Dino",
 ];
 
+const chaosMessages = [
+  "You have officially entered the danger zone. 💀",
+  "May your sanity rest in peace. 🥲",
+  "Nobody knows what's about to happen. Not even them.",
+  "Congratulations! You just unlocked a new problem. 😭",
+  "This was fate. Don't blame the generator.",
+  "Prepare yourself. It's going to be a long day.",
+  "You wanted peace? Wrong website. 💀",
+  "The chaos department has selected you.",
+  "Stay calm. Actually, never mind.",
+  "CARAT survival skills: ACTIVATED. 🫡",
+];
+
 export default function ChaosPage() {
     const [selectedMember, setSelectedMember] = useState<string | null>(null);
     
