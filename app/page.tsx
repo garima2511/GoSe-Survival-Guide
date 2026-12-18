@@ -8,12 +8,15 @@ export default function Home() {
       min-h-screen
       relative
       overflow-hidden
-      text-white
       p-8
-      bg-gradient-to-br
-      from-[#0f1024]
-      via-[#15152e]
-      to-black
+      transition-colors
+      duration-300
+      "
+      style={{
+        background:
+          "linear-gradient(to bottom right, var(--background), var(--card-background), var(--background))",
+        color: "var(--foreground)",
+      }}
     ">
 
     {/* Background Effects */}
@@ -77,6 +80,10 @@ export default function Home() {
 
     <div className="relative z-10">
 
+      <div className="flex justify-end mb-6">
+        <ThemeToggle />
+      </div>
+
       {/* Title */}
       <section className="text-center">
 
@@ -112,7 +119,18 @@ export default function Home() {
 
 
       {/* Warning Card */}
-      <section className="max-w-6xl mx-auto mt-14">
+      <section className=" rounded-[30px]
+      border
+     border-[#F7CAC9]/50
+      p-8
+      shadow-[0_0_40px_rgba(145,168,208,0.25)]
+      transition-all duration-300
+      "
+      style={{
+        background: "linear-gradient(to right, var(--card-background), var(--background))",
+      color: "var(--foreground)",
+      }}
+      >
 
         <div
           className="
@@ -131,7 +149,7 @@ export default function Home() {
             ⚠ WARNING
           </h2>
           
-          <p className="text-sm text-gray-400 mt-2 italic">
+          <p className="text-sm theme-muted mt-2 italic">
             Side effects may include becoming emotionally attached.
           </p>
 
@@ -204,7 +222,7 @@ export default function Home() {
 
         </div>
 
-        <p className="text-gray-400 mt-3">
+        <p className="text-lg theme-muted mt-3">
           New fan? Veteran Carat? Choose wisely🧙🔮🥕.
         </p>
         
@@ -225,7 +243,7 @@ export default function Home() {
             justify-center
             items-center
             text-center
-            bg-[#11111a]/80
+            theme-card
             border border-[#F7CAC9]/30
             backdrop-blur-md
             shadow-[0_0_25px_rgba(247,202,201,0.15)]
@@ -258,7 +276,7 @@ export default function Home() {
               Meet the Members
             </h3>
 
-            <p className="mt-3 text-gray-400">
+            <p className="mt-3 theme-muted">
               Learn the thirteen humans before chaos begins.
             </p>
 
@@ -301,7 +319,7 @@ export default function Home() {
             justify-center
             items-center
             text-center
-            bg-[#11111a]/80
+            theme-card
             border border-[#F7CAC9]/30
             backdrop-blur-md
             shadow-[0_0_25px_rgba(247,202,201,0.15)]
@@ -333,7 +351,7 @@ export default function Home() {
               Explore GoSe
             </h3>
 
-            <p className="mt-3 text-gray-400">
+            <p className="mt-3 theme-muted">
               Enter variety chaos at your own risk.
             </p>
 
@@ -376,7 +394,7 @@ export default function Home() {
             justify-center
             items-center
             text-center
-            bg-[#11111a]/80
+            theme-card
             border border-[#F7CAC9]/30
             backdrop-blur-md
             shadow-[0_0_25px_rgba(247,202,201,0.15)]
@@ -409,7 +427,7 @@ export default function Home() {
               Chaos Zone
             </h3>
 
-            <p className="mt-3 text-gray-400">
+            <p className="mt-3 theme-muted">
               Survival probability unknown.
             </p>
 
@@ -452,7 +470,7 @@ export default function Home() {
             justify-center
             items-center
             text-center
-            bg-[#11111a]/80
+            theme-card
             border border-[#F7CAC9]/30
             backdrop-blur-md
             shadow-[0_0_25px_rgba(247,202,201,0.15)]
@@ -485,7 +503,7 @@ export default function Home() {
               Music Survival Guide
             </h3>
 
-            <p className="mt-3 text-gray-400">
+            <p className="mt-3 theme-muted">
               New CARAT? Start emotional damage here.
             </p>
 
