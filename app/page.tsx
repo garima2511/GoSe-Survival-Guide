@@ -1,4 +1,6 @@
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
+
 export default function Home() {
   return (
     <main
