@@ -34,7 +34,7 @@ export default function MembersPage() {
               px-5
               py-2
               rounded-full
-              bg-[#11111a]
+              theme-card
               border
               border-[#F7CAC9]/30
               text-[#F7CAC9]
@@ -118,7 +118,7 @@ export default function MembersPage() {
          🏷️ Meet the Members
       </h1>
 
-      <p className="text-center text-gray-400 mt-4">
+      <p className="text-center theme-muted mt-4">
         Before entering the chaos, please identify the humans.
       </p>
 
@@ -127,14 +127,14 @@ export default function MembersPage() {
           Survival Tips for New CARATs
         </h2>
 
-        <p className="text-gray-400 mt-3 italic">
+        <p className="theme-muted mt-3 italic">
           Read carefully. Your emotional safety is not guaranteed.
         </p>
 
       </div>
 
       <div className="mt-10 max-w-3xl mx-auto">
-        <div className="rounded-[25px] border border-[#91A8D0]/30 bg-[#11111a] p-6 text-center">
+        <div className="rounded-[25px] border border-[#91A8D0]/30 theme-card p-6 text-center transition-colors duration-300">
         
           <p className="text-xl font-bold text-[#F7CAC9]">
             💎 Survival Tip #1
@@ -163,7 +163,7 @@ export default function MembersPage() {
         </button>
 
         {showHelp && (
-          <div className="mt-6 p-5 rounded-[20px] bg-black/30 border border-[#F7CAC9]/30">
+          <div className="mt-6 p-5 rounded-[20px] theme-card border border-[#F7CAC9]/30">
             <p className="font-bold text-[#F7CAC9]">
               ⚠ Beginner Survival Help
             </p>
@@ -176,7 +176,7 @@ export default function MembersPage() {
               DK ↔ Wonwoo 😭
             </p>
 
-            <p className="italic text-gray-400 mt-4">
+            <p className="italic theme-muted mt-4">
               Don't panic. This is a beginner rite of passage.
             </p>
 
@@ -197,7 +197,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -211,7 +211,7 @@ export default function MembersPage() {
               S.Coups
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               General Leader • Hip-Hop Team Leader
             </p>
             
@@ -265,7 +265,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -279,7 +279,7 @@ export default function MembersPage() {
               Jeonghan
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Vocal Team
             </p>
             
@@ -333,7 +333,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -347,7 +347,7 @@ export default function MembersPage() {
               Joshua
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Vocal Team
             </p>
             
@@ -405,7 +405,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -419,7 +419,7 @@ export default function MembersPage() {
               Jun
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Performance Team
             </p>
             
@@ -473,7 +473,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -487,7 +487,7 @@ export default function MembersPage() {
               Hoshi
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Performance Team Leader
             </p>
             
@@ -541,7 +541,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -555,7 +555,7 @@ export default function MembersPage() {
               Wonwoo
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Hip-Hop Team
             </p>
             
@@ -609,7 +609,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -623,7 +623,7 @@ export default function MembersPage() {
               Woozi
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Vocal Team Leader • Producer
             </p>
             
@@ -674,7 +674,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -688,7 +688,7 @@ export default function MembersPage() {
               Dokyeom / Dk
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Vocal Team
             </p>
             
@@ -742,7 +742,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -756,7 +756,7 @@ export default function MembersPage() {
               Mingyu
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Hip-Hop Team
             </p>
             
@@ -810,7 +810,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -824,7 +824,7 @@ export default function MembersPage() {
               The8
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Performance Team
             </p>
             
@@ -875,7 +875,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -889,7 +889,7 @@ export default function MembersPage() {
               Seungkwan
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Vocal Team
             </p>
             
@@ -943,7 +943,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -957,7 +957,7 @@ export default function MembersPage() {
               Vernon
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Hip-Hop Team
             </p>
             
@@ -1011,7 +1011,7 @@ export default function MembersPage() {
           w-full max-w-[360px]
           rounded-[30px]
           p-6
-          bg-[#11111a]
+          theme-card
           border border-[#F7CAC9]/30
           shadow-[0_0_25px_rgba(247,202,201,0.15)]
         ">
@@ -1025,7 +1025,7 @@ export default function MembersPage() {
               Dino
             </h2>
             
-            <p className="text-gray-400">
+            <p className="theme-muted">
               Performance Team
             </p>
             
