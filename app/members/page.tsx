@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import ThemeToggle from "../ThemeToggle";
 
 export default function MembersPage() {
 
@@ -8,19 +9,21 @@ export default function MembersPage() {
 
   return (
 
-    <main
-      className="
+  <main
+    className="
       min-h-screen
       relative
       overflow-hidden
-      text-white
       p-8
-      bg-gradient-to-br
-      from-[#0f1024]
-      via-[#15152e]
-      to-black
-      "
-    >
+      transition-colors
+      duration-300
+    "
+    style={{
+      background:
+        "linear-gradient(to bottom right, var(--background), var(--card-background), var(--background))",
+      color: "var(--foreground)",
+    }}
+  >
 
     <div className="mb-10">
           <Link
@@ -106,8 +109,11 @@ export default function MembersPage() {
     </div>
 
     <div className="relative z-10">
-    
-    
+
+      <div className="flex justify-end mb-6">
+        <ThemeToggle />
+      </div>
+
       <h1 className="text-5xl text-center font-bold text-[#F7CAC9]">
          🏷️ Meet the Members
       </h1>
