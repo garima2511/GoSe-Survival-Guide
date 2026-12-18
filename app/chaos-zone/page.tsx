@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 const members = [
-    "S.coups",
+    "S.Coups",
     "Jeonghan",
     "Joshua",
     "Jun",  
