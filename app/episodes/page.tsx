@@ -39,17 +39,20 @@ export default function EpisodesPage() {
 
   return (
     <main
-  className="min-h-screen relative overflow-hidden p-8 transition-colors duration-300"
-  style={{
-    background:
-      "linear-gradient(to bottom right, var(--background), var(--card-background), var(--background))",
-    color: "var(--foreground)",
-  }}
-  >
+      className="min-h-screen relative overflow-hidden p-8 transition-colors duration-300"
+      style={{
+        background:
+          "linear-gradient(to bottom right, var(--background), var(--card-background), var(--background))",
+        color: "var(--foreground)",
+      }}
+    >
 
         {/* Return Button */}
 
         <div className="mb-10 relative z-10">
+          <div className="flex justify-end mb-6">
+            <ThemeToggle />
+          </div>
             <Link
               href="/"
               className="
