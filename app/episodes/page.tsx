@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { episodes } from "../data/episodes";
+import ThemeToggle from "../ThemeToggle";
 
 export default function EpisodesPage() {
 
@@ -38,17 +39,13 @@ export default function EpisodesPage() {
 
   return (
     <main
-    className="
-    min-h-screen
-    relative
-    overflow-hidden
-    text-white
-    p-10
-    bg-gradient-to-br
-    from-[#0f1024]
-    via-[#15152e]
-    to-black
-    ">
+  className="min-h-screen relative overflow-hidden p-8 transition-colors duration-300"
+  style={{
+    background:
+      "linear-gradient(to bottom right, var(--background), var(--card-background), var(--background))",
+    color: "var(--foreground)",
+  }}
+  >
 
         {/* Return Button */}
 
