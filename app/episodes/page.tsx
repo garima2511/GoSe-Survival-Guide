@@ -61,7 +61,7 @@ export default function EpisodesPage() {
               px-5
               py-2
               rounded-full
-              bg-[#11111a]
+              theme-card
               border
               border-[#F7CAC9]/30
               text-[#F7CAC9]
@@ -142,7 +142,7 @@ export default function EpisodesPage() {
             🔎 Explore GoSe Episodes
           </h1>
 
-          <p className="text-center text-gray-400 mt-2">
+          <p className="text-center theme-muted mt-2">
             Welcome to betrayal, games and embarassment 😸
           </p>
 
@@ -154,7 +154,7 @@ export default function EpisodesPage() {
             Choose your chaos type 
           </h2>
         
-          <p className="text-gray-400 mt-1 italic">
+          <p className="theme-muted mt-1 italic">
             Different missions. Different emotional damage.
           </p>
 
@@ -164,42 +164,42 @@ export default function EpisodesPage() {
           
             <button
             onClick={() => setSelectedGenre("All")}
-            className="rounded-full p-4 bg-[#11111a] border border-white/20 hover:scale-105 transition"
+            className="rounded-full p-4 theme-card border border-white/20 hover:scale-105 transition"
             >
               ✨ All
             </button>
           
             <button
             onClick={() => setSelectedGenre("Strategy")}
-            className="rounded-full p-4 bg-[#11111a] border border-[#F7CAC9]/30 hover:scale-105 transition"
+            className="rounded-full p-4 theme-card border border-[#F7CAC9]/30 hover:scale-105 transition"
             >
               🧠 Strategy
             </button>
           
             <button
             onClick={() => setSelectedGenre("Chaos")}
-            className="rounded-full p-4 bg-[#11111a] border border-red-400/30 hover:scale-105 transition"
+            className="rounded-full p-4 theme-card border border-red-400/30 hover:scale-105 transition"
             >
               🔥 Chaos
             </button>
           
             <button
             onClick={() => setSelectedGenre("Healing")}
-            className="rounded-full p-4 bg-[#11111a] border border-green-400/30 hover:scale-105 transition"
+            className="rounded-full p-4 theme-card border border-green-400/30 hover:scale-105 transition"
             >
               🌿 Healing
             </button>
           
             <button
             onClick={() => setSelectedGenre("Horror")}
-            className="rounded-full p-4 bg-[#11111a] border border-purple-400/30 hover:scale-105 transition"
+            className="rounded-full p-4 theme-card border border-purple-400/30 hover:scale-105 transition"
             >
               👁 Horror
             </button>
           
             <button
             onClick={() => setSelectedGenre("Physical")}
-            className="rounded-full p-4 bg-[#11111a] border border-blue-400/30 hover:scale-105 transition"
+            className="rounded-full p-4 theme-card border border-blue-400/30 hover:scale-105 transition"
             >
               ⚡ Physical
             </button>
@@ -209,7 +209,7 @@ export default function EpisodesPage() {
           </section>
 
           <div className="mt-4 flex justify-center relative">
-            <div className="absolute left-[calc(50%-190px)] top-1/2 -translate-y-1/2 text-gray-500">
+            <div className="absolute left-[calc(50%-190px)] top-1/2 -translate-y-1/2 theme-muted">
              🔍
             </div>
         
@@ -224,10 +224,9 @@ export default function EpisodesPage() {
             pl-14 pr-6
             py-3
             rounded-full
-            bg-[#11111a]
+            theme-card
             border
             border-[#91A8D0]/30
-            text-white
             outline-none
             focus:border-[#F7CAC9]
             "
@@ -241,7 +240,7 @@ export default function EpisodesPage() {
             right-[calc(50%-190px)]
             top-1/2
             -translate-y-1/2
-            text-gray-400
+            theme-muted
             hover:text-[#F7CAC9]
             transition
             "
@@ -252,7 +251,7 @@ export default function EpisodesPage() {
 
           </div>
 
-          <p className="text-center mt-4 text-gray-400">
+          <p className="text-center mt-4 theme-muted">
             Showing {filteredEpisodes.length} survival missions
           </p>
 
@@ -268,7 +267,7 @@ export default function EpisodesPage() {
               No survival missions found 😭
             </h2>
           
-            <p className="text-gray-400 mt-4">
+            <p className="theme-muted mt-4">
               Try another keyword or chaos type.
             </p>
 
@@ -290,7 +289,7 @@ export default function EpisodesPage() {
               group
               rounded-[30px]
               p-6
-              bg-[#11111a]/80
+              theme-card
               border border-[#91A8D0]/20
               hover:border-[#F7CAC9]
               hover:shadow-[0_0_25px_rgba(247,202,201,0.25)]
@@ -348,7 +347,7 @@ export default function EpisodesPage() {
                 {episode.category} • {episode.year}
               </p>
 
-              <p className="mt-4 text-gray-400">
+              <p className="mt-4 theme-muted">
                 {episode.description}
               </p>
 
@@ -356,7 +355,7 @@ export default function EpisodesPage() {
                 Survival Level: {episode.difficulty}
               </p>
 
-              <p className="mt-2 text-sm text-gray-400">
+              <p className="mt-2 text-sm theme-muted">
                 Mission ID: #{episode.id}
               </p>
 
