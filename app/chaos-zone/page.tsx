@@ -64,7 +64,7 @@ export default function ChaosPage() {
         }}
     >
         <div className="mb-10 relative z-10">
-            <div classname="flex justify-end mb-6">
+            <div className="flex justify-end mb-6">
                 <ThemeToggle />
             </div>
 
