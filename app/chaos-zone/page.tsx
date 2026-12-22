@@ -55,8 +55,19 @@ export default function ChaosPage() {
     
     return (
     
-    <main className="relative isolate min-h-screen overflow-hidden bg-black p-5 text-white md:p-10">
-        <div className="mb-10">
+    <main
+        className="relative isolate min-h-screen overflow-hidden p-5 transition-colors duration-300 md:p-10"
+        style={{
+            background:
+                "linear-gradient(to bottom right, var(--background), var(--card-background), var(--background))",
+            color: "var(--foreground)",
+        }}
+    >
+        <div className="mb-10 relative z-10">
+            <div classname="flex justify-end mb-6">
+                <ThemeToggle />
+            </div>
+
             <Link
               href="/"
               className="
@@ -65,7 +76,7 @@ export default function ChaosPage() {
               px-5
               py-2
               rounded-full
-              bg-[#11111a]
+              theme-card
               border
               border-[#F7CAC9]/30
               text-[#F7CAC9]
@@ -150,7 +161,7 @@ export default function ChaosPage() {
 
         {/* Random Member Generator */}
         
-        <div className="relative z-10 mt-12 mx-auto max-w-xl rounded-3xl border border-[#F7CAC9]/30 bg-[#11111a] p-8 text-center shadow-xl">
+        <div className="relative z-10 mt-12 mx-auto max-w-xl rounded-3xl border border-[#F7CAC9]/30 theme-card p-8 text-center shadow-xl">
         
         <h2 className="text-3xl font-bold text-[#F7CAC9]">
             🎲 Who's Causing Chaos Today?
@@ -168,7 +179,7 @@ export default function ChaosPage() {
         </button>
         
         {selectedMember && (
-            <div className="mt-8 rounded-2xl bg-black/50 p-6">
+            <div className="mt-8 rounded-2xl theme-card p-6">
                 <p className="text-sm text-gray-400">
                     YOUR CHAOS PARTNER IS...
                 </p>
