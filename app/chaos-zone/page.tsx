@@ -155,7 +155,7 @@ export default function ChaosPage() {
             💥 Chaos Zone
         </h1>
 
-        <p className="text-center text-gray-400 mt-4">
+        <p className="text-center theme-muted mt-4">
             Survival probability: unknown 😭
         </p>
 
@@ -167,7 +167,7 @@ export default function ChaosPage() {
             🎲 Who's Causing Chaos Today?
         </h2>
         
-        <p className="mt-3 text-gray-400">
+        <p className="mt-3 theme-muted">
             Let fate decide which SEVENTEEN member you're dealing with.
         </p>
         
@@ -180,7 +180,7 @@ export default function ChaosPage() {
         
         {selectedMember && (
             <div className="mt-8 rounded-2xl theme-card p-6">
-                <p className="text-sm text-gray-400">
+                <p className="text-sm theme-muted">
                     YOUR CHAOS PARTNER IS...
                 </p>
                 
@@ -188,7 +188,7 @@ export default function ChaosPage() {
                     {selectedMember}
                 </h3>
                 
-                <p className="mt-3 text-gray-400">
+                <p className="mt-3 theme-muted">
                     {selectedMessage}
                 </p>
             </div>
