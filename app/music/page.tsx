@@ -20,6 +20,10 @@ export default function MusicPage() {
       }}
    >
         <div className="mb-10">
+            <div className="flex justify-end mb-6">
+                <ThemeToggle />
+            </div>
+            
             <Link
               href="/"
               className="
