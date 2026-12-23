@@ -3,7 +3,22 @@ import ThemeToggle from "../ThemeToggle";
 
 export default function MusicPage() {
     return (
-    <main className="min-h-screen bg-black text-white p-10">
+    
+    <main 
+      className="
+        min-h-screen
+        relative
+        overflow-hidden
+        p-8
+        transition-colors
+        duration-300
+      "
+      style={{
+        background:
+          "linear-gradient(to bottom right, var(--background), var(--card-background), var(--background))",
+        color: "var(--foreground)",
+      }}
+   >
         <div className="mb-10">
             <Link
               href="/"
