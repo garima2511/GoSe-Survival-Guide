@@ -1,4 +1,6 @@
 import Link from "next/link";
+import ThemeToggle from "../ThemeToggle";
+
 export default function MusicPage() {
     return (
     <main className="min-h-screen bg-black text-white p-10">
@@ -11,7 +13,7 @@ export default function MusicPage() {
               px-5
               py-2
               rounded-full
-              bg-[#11111a]
+              theme-card
               border
               border-[#F7CAC9]/30
               text-[#F7CAC9]
