@@ -225,6 +225,53 @@ export default function ChaosPage() {
 
         </div>
 
+        {/* CARAT Challenge Generator */}
+        
+        <div 
+        className="relative z-10 mt-10 mx-auto max-w-xl rounded-3xl border border-[#91A8D0]/40 p-8 text-center shadow-xl"
+        style={{
+            backgroundColor: "var(--card-background)",
+        color: "var(--foreground)",
+        }}
+        >
+            <h2 className="text-3xl font-bold text-[#91A8D0]">
+                🎯 CARAT Challenge Generator
+            </h2>
+            
+            <p className="mt-3 opacity-70">
+                Think you can survive these challenges?
+            </p>
+            
+            <button
+                onClick={generateChallenge} 
+                className="mt-8 rounded-full bg-gradient-to-r from-[#F7CAC9] to-[#91A8D0] px-8 py-3 font-bold text-black transition hover:scale-105"
+            >
+                Give Me a Challenge! 🎲
+            </button>
+            
+            {selectedChallenge && (
+                <div
+                    className="mt-8 rounded-2xl border border-[#91A8D0]/30 p-6"
+                    style={{
+                        backgroundColor: "var(--background)",
+                        color: "var(--foreground)",
+                    }}
+                >
+                    <p className="text-sm font-semibold text-[#91A8D0]">
+                        YOUR CARAT MISSION
+                    </p>
+
+                    <p className="mt-4 text-lg font-medium">
+                        {selectedChallenge}
+                    </p>
+
+                    <p className="mt-4 text-sm opacity-60">
+                        No excuses. The CARAT committee is watching. 👀
+                    </p>
+                </div>
+            )}
+        </div>
+
     </main>
   );
 }
