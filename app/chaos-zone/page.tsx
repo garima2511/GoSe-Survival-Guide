@@ -40,6 +40,27 @@ const chaosMessages = [
   "The chaos department has a special message for you: survive.",   
 ];
 
+const caratChallenges = [
+  "Watch one random Going Seventeen episode and try not to laugh. Impossible? Probably.",
+  "Name all 13 members without looking them up. No cheating! 👀",
+  "Pick a SEVENTEEN song and perform your best dance move.",
+  "Choose a member and describe them using only three emojis.",
+  "Watch a GoSe episode and guess the winner before the reveal.",
+  "Find three SEVENTEEN songs that match your current mood.",
+  "Try to identify a member using only their laugh.",
+  "Choose your dream GoSe team of four members. Explain your choices!",
+  "Name five SEVENTEEN songs in 30 seconds.",
+  "Recreate your favourite SEVENTEEN meme.",
+  "Pick a GoSe episode and give it a dramatic movie title.",
+  "Describe SEVENTEEN using five words. Make them count.",
+  "Choose a member to be your teammate in a zombie apocalypse.",
+  "Find a SEVENTEEN performance you haven't watched before.",
+  "Try to guess a song from its music video thumbnail.",
+  "Choose one member and invent a ridiculous GoSe game for them.",
+  "Make a ranking of your top five favourite GoSe moments.",
+  "Pick a random SEVENTEEN song and explain why it deserves more appreciation.",
+];
+
 export default function ChaosPage() {
     const [selectedMember, setSelectedMember] = useState<string | null>(null);
 
