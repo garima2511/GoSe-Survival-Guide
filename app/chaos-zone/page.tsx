@@ -65,6 +65,8 @@ export default function ChaosPage() {
     const [selectedMember, setSelectedMember] = useState<string | null>(null);
 
     const [selectedMessage, setSelectedMessage] = useState("");
+
+    const [selectedChallenge, setSelectedChallenge] = useState<string | null>(null);
     
     const pickRandomMember = () => {
         const randomIndex = Math.floor(Math.random() * members.length);
@@ -72,6 +74,12 @@ export default function ChaosPage() {
         
         setSelectedMember(members[randomIndex]);
         setSelectedMessage(chaosMessages[randomMessageIndex]);
+    };
+
+    const generateChallenge = () => {
+    const randomIndex = Math.floor(Math.random() * caratChallenges.length);
+
+    setSelectedChallenge(caratChallenges[randomIndex]);
     };
     
     return (
