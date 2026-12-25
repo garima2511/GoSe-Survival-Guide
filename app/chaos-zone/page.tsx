@@ -61,12 +61,68 @@ const caratChallenges = [
   "Pick a random SEVENTEEN song and explain why it deserves more appreciation.",
 ];
 
+const quizQuestions = [
+  {
+    question: "How many members are there in SEVENTEEN?",
+    options: ["11", "12", "13", "14"],
+    answer: "13",
+  },
+  {
+    question: "Which team does Hoshi lead?",
+    options: ["Vocal Team", "Performance Team", "Hip-Hop Team", "Dance Unit"],
+    answer: "Performance Team",
+  },
+  {
+    question: "What is the name of SEVENTEEN's fandom?",
+    options: ["CUBIC", "CARAT", "MOA", "ENGENE"],
+    answer: "CARAT",
+  },
+  {
+    question: "Which member is known as the group's leader?",
+    options: ["DK", "S.Coups", "Mingyu", "Joshua"],
+    answer: "S.Coups",
+  },
+  {
+    question: "Which member is famously associated with tigers?",
+    options: ["Jun", "Hoshi", "Vernon", "Dino"],
+    answer: "Hoshi",
+  },
+];
+
+const chaosScenarios = [
+  "You're trapped in a GoSe escape room with Jeonghan. Do you trust him? Absolutely not. 😭",
+  "Mingyu is cooking dinner, but DK is in charge of following the recipe. Pray for everyone.",
+  "You have to survive 24 hours with Hoshi without hearing the word tiger. Impossible.",
+  "Wonwoo challenges you to a game. You discover the rules are made up as you go.",
+  "Seungkwan is your personal tour guide, but he keeps roasting you. 💀",
+  "You're on a team with S.Coups, but everyone expects YOU to manage the other twelve.",
+  "Joshua invites you to a peaceful picnic. Somehow, it becomes a competition.",
+  "You must keep a straight face while DK and Seungkwan try to make you laugh.",
+  "Jun is explaining the rules of a game. You understood nothing, but you're committed.",
+  "Vernon asks you a question that makes you question reality.",
+  "The8 invites you to meditate. The rest of the members arrive.",
+  "Dino challenges you to a dance battle. Your confidence has left the building.",
+  "You're playing Don't Lie, and Jeonghan says he is innocent. You know better.",
+];
+
 export default function ChaosPage() {
     const [selectedMember, setSelectedMember] = useState<string | null>(null);
 
     const [selectedMessage, setSelectedMessage] = useState("");
 
     const [selectedChallenge, setSelectedChallenge] = useState<string | null>(null);
+
+    const [showMemberGenerator, setShowMemberGenerator] = useState(false);
+    const [showChallengeGenerator, setShowChallengeGenerator] = useState(false);
+
+    const [showQuiz, setShowQuiz] = useState(false);
+    const [showScenario, setShowScenario] = useState(false);
+
+    const [currentQuestion, setCurrentQuestion] = useState<number | null>(null);
+    const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+    const [showAnswer, setShowAnswer] = useState(false);
+
+    const [selectedScenario, setSelectedScenario] = useState<string | null>(null);
     
     const pickRandomMember = () => {
         const randomIndex = Math.floor(Math.random() * members.length);
@@ -80,6 +136,30 @@ export default function ChaosPage() {
     const randomIndex = Math.floor(Math.random() * caratChallenges.length);
 
     setSelectedChallenge(caratChallenges[randomIndex]);
+    };
+    
+    const generateQuizQuestion = () => {
+        let randomIndex = Math.floor(Math.random() * quizQuestions.length);
+
+        if (quizQuestions.length > 1 && randomIndex === currentQuestion) {
+            randomIndex = (randomIndex + 1) % quizQuestions.length;
+        }
+
+        setCurrentQuestion(randomIndex);
+        setSelectedAnswer(null);
+        setShowAnswer(false);
+    };
+
+    const checkAnswer = (option: string) => {
+        if (showAnswer) return;
+
+        setSelectedAnswer(option);
+        setShowAnswer(true);
+    };
+
+    const generateScenario = () => {
+        const randomIndex = Math.floor(Math.random() * chaosScenarios.length);
+        setSelectedScenario(chaosScenarios[randomIndex]);
     };
     
     return (
@@ -188,90 +268,343 @@ export default function ChaosPage() {
             Survival probability: unknown 😭
         </p>
 
+    <div className="relative z-10 mx-auto mt-12 grid w-full max-w-6xl grid-cols-1 items-start gap-6 md:grid-cols-2 lg:gap-8">
+        
         {/* Random Member Generator */}
         
-        <div className="relative z-10 mt-12 mx-auto max-w-xl rounded-3xl border border-[#F7CAC9]/30 theme-card p-8 text-center shadow-xl">
-        
-        <h2 className="text-3xl font-bold text-[#F7CAC9]">
-            🎲 Who's Causing Chaos Today?
-        </h2>
-        
-        <p className="mt-3 theme-muted">
-            Let fate decide which SEVENTEEN member you're dealing with.
-        </p>
-        
-        <button
-        onClick={pickRandomMember}
-        className="mt-8 rounded-full bg-gradient-to-r from-[#F7CAC9] to-[#91A8D0] px-8 py-3 font-bold text-black transition hover:scale-105"
+        <div
+            className="rounded-3xl border border-[#F7CAC9]/40 p-6 md:p-8 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            style={{
+                backgroundColor: "var(--card-background)",
+                color: "var(--foreground)",
+            }}
         >
-            Pick a Member! 😈
-        </button>
-        
-        {selectedMember && (
-            <div className="mt-8 rounded-2xl theme-card p-6">
-                <p className="text-sm theme-muted">
-                    YOUR CHAOS PARTNER IS...
-                </p>
-                
-                <h3 className="mt-3 text-4xl font-extrabold text-[#91A8D0]">
-                    {selectedMember}
-                </h3>
-                
-                <p className="mt-3 theme-muted">
-                    {selectedMessage}
-                </p>
-            </div>
-        )}
-
-        </div>
-
-        {/* CARAT Challenge Generator */}
-        
-        <div 
-        className="relative z-10 mt-10 mx-auto max-w-xl rounded-3xl border border-[#91A8D0]/40 p-8 text-center shadow-xl"
-        style={{
-            backgroundColor: "var(--card-background)",
-        color: "var(--foreground)",
-        }}
-        >
-            <h2 className="text-3xl font-bold text-[#91A8D0]">
-                🎯 CARAT Challenge Generator
+            <h2 className="text-2xl md:text-3xl font-bold text-[#F7CAC9] text-center">
+                🎲 Random Member Generator
             </h2>
-            
-            <p className="mt-3 opacity-70">
-                Think you can survive these challenges?
+
+            <p className="mt-3 text-center opacity-70">
+                Let fate decide which SEVENTEEN member you're dealing with.
             </p>
-            
+
             <button
-                onClick={generateChallenge} 
-                className="mt-8 rounded-full bg-gradient-to-r from-[#F7CAC9] to-[#91A8D0] px-8 py-3 font-bold text-black transition hover:scale-105"
+                type="button"
+                onClick={() => {
+                    if (showMemberGenerator) {
+                        setSelectedMember(null);
+                        setSelectedMessage("");
+                    }
+
+                    setShowMemberGenerator(!showMemberGenerator);
+                }}
+                aria-expanded={showMemberGenerator}
+                className="mt-6 w-full rounded-full border border-[#F7CAC9]/50 px-6 py-3 font-semibold transition-all duration-300 hover:scale-[1.02] hover:bg-[#F7CAC9]/15 active:scale-95"
             >
-                Give Me a Challenge! 🎲
+                {showMemberGenerator ? "Close Generator ↑" : "Open Generator ↓"}
             </button>
-            
-            {selectedChallenge && (
-                <div
-                    className="mt-8 rounded-2xl border border-[#91A8D0]/30 p-6"
-                    style={{
-                        backgroundColor: "var(--background)",
-                        color: "var(--foreground)",
-                    }}
-                >
-                    <p className="text-sm font-semibold text-[#91A8D0]">
-                        YOUR CARAT MISSION
-                    </p>
 
-                    <p className="mt-4 text-lg font-medium">
-                        {selectedChallenge}
-                    </p>
+            {showMemberGenerator && (
+                <div className="chaos-reveal mt-6 text-center">
+                    
+                    <button
+                        type="button"
+                        onClick={pickRandomMember}
+                        className="rounded-full bg-gradient-to-r from-[#F7CAC9] to-[#91A8D0] px-8 py-3 font-bold text-black transition-all duration-300 hover:scale-105 active:scale-95"
+                    >
+                        Pick a Member! 😈
+                    </button>
 
-                    <p className="mt-4 text-sm opacity-60">
-                        No excuses. The CARAT committee is watching. 👀
-                    </p>
+                    {selectedMember && (
+                        <div
+                            className="chaos-reveal relative mt-8 rounded-2xl border border-[#F7CAC9]/30 p-6"
+                            style={{
+                                backgroundColor: "var(--background)",
+                                color: "var(--foreground)",
+                            }}
+                        >
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setSelectedMember(null);
+                                    setSelectedMessage("");
+                                }}
+                                aria-label="Close selected member"
+                                className="absolute right-4 top-3 rounded-full px-3 py-1 opacity-60 transition hover:bg-[#F7CAC9]/20 hover:opacity-100"
+                            >
+                                ✕
+                            </button>
+
+                            <p className="text-sm opacity-60">
+                                YOUR CHAOS PARTNER IS...
+                            </p>
+
+                            <h3 className="mt-4 text-3xl md:text-4xl font-extrabold text-[#91A8D0]">
+                                {selectedMember}
+                            </h3>
+
+                            <p className="mt-4 font-medium text-[#F7CAC9]">
+                                {selectedMessage}
+                            </p>
+                        </div>
+                    )}
                 </div>
             )}
         </div>
 
+        {/* CARAT Challenge Generator */}
+        
+        <div
+            className="rounded-3xl border border-[#F7CAC9]/40 p-6 md:p-8 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            style={{
+                backgroundColor: "var(--card-background)",
+                color: "var(--foreground)",
+            }}
+        >
+            <h2 className="text-2xl md:text-3xl font-bold text-[#91A8D0] text-center">
+                🎯 CARAT Challenge Generator
+            </h2>
+
+            <p className="mt-3 text-center opacity-70">
+                Think you can survive these challenges?
+            </p>
+
+            <button
+                type="button"
+                onClick={() => {
+                    if (showChallengeGenerator) {
+                        setSelectedChallenge(null);
+                    }
+
+                    setShowChallengeGenerator(!showChallengeGenerator);
+                }}
+                aria-expanded={showChallengeGenerator}
+                className="mt-6 w-full rounded-full border border-[#91A8D0]/50 px-6 py-3 font-semibold transition-all duration-300 hover:scale-[1.02] hover:bg-[#91A8D0]/15 active:scale-95"
+            >
+                {showChallengeGenerator ? "Close Generator ↑" : "Open Generator ↓"}
+            </button>
+
+            {showChallengeGenerator && (
+                <div className="chaos-reveal mt-6 text-center">
+
+                    <button
+                        type="button"
+                        onClick={generateChallenge}
+                        className="rounded-full bg-gradient-to-r from-[#F7CAC9] to-[#91A8D0] px-8 py-3 font-bold text-black transition-all duration-300 hover:scale-105 active:scale-95"
+                    >
+                        Give Me a Challenge! 🎲
+                    </button>
+
+                    {selectedChallenge && (
+                        <div
+                            className="chaos-reveal relative mt-8 rounded-2xl border border-[#91A8D0]/30 p-6"
+                            style={{
+                                backgroundColor: "var(--background)",
+                                color: "var(--foreground)",
+                            }}
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setSelectedChallenge(null)}
+                                aria-label="Close selected challenge"
+                                className="absolute right-4 top-3 rounded-full px-3 py-1 opacity-60 transition hover:bg-[#91A8D0]/20 hover:opacity-100"
+                            >
+                                ✕
+                            </button>
+
+                            <p className="text-sm font-semibold text-[#91A8D0]">
+                                YOUR CARAT MISSION
+                            </p>
+
+                            <p className="mt-5 text-lg font-medium">
+                                {selectedChallenge}
+                            </p>
+
+                            <p className="mt-4 text-sm opacity-60">
+                                No excuses. The CARAT committee is watching. 👀
+                            </p>
+                        </div>
+                    )}
+                </div>
+            )}
+        </div>
+
+        {/* Survival Quiz */}
+
+        <div
+            className="rounded-3xl border border-[#91A8D0]/40 p-6 md:p-8 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            style={{
+                backgroundColor: "var(--card-background)",
+                color: "var(--foreground)",
+            }}
+        >
+            <h2 className="text-2xl md:text-3xl font-bold text-[#91A8D0] text-center">
+                🧠 CARAT Survival Quiz
+            </h2>
+
+            <p className="mt-3 text-center opacity-70">
+                Let's see how well you know these thirteen humans!
+            </p>
+
+            <button
+                type="button"
+                onClick={() => {
+                    if (showQuiz) {
+                        setCurrentQuestion(null);
+                        setSelectedAnswer(null);
+                        setShowAnswer(false);
+                    } else {
+                        generateQuizQuestion();
+                    }
+
+                    setShowQuiz(!showQuiz);
+                }}
+                aria-expanded={showQuiz}
+                className="mt-6 w-full rounded-full border border-[#91A8D0]/50 px-6 py-3 font-semibold transition-all duration-300 hover:scale-[1.02] hover:bg-[#91A8D0]/15 active:scale-95"
+            >
+                {showQuiz ? "Close Quiz ↑" : "Start Quiz ↓"}
+            </button>
+
+            {showQuiz && (
+                <div className="chaos-reveal mt-6">
+
+                    {currentQuestion !== null && (
+                        <div
+                            className="rounded-2xl border border-[#91A8D0]/30 p-5"
+                            style={{
+                                backgroundColor: "var(--background)",
+                                color: "var(--foreground)",
+                            }}
+                        >
+                            <p className="text-sm font-semibold text-[#91A8D0]">
+                                QUESTION {currentQuestion + 1}
+                            </p>
+
+                            <h3 className="mt-4 text-lg font-bold">
+                                {quizQuestions[currentQuestion].question}
+                            </h3>
+
+                            <div className="mt-5 flex flex-col gap-3">
+                                {quizQuestions[currentQuestion].options.map((option) => (
+                                    <button
+                                        key={option}
+                                        type="button"
+                                        disabled={showAnswer}
+                                        onClick={() => checkAnswer(option)}
+                                        className={`rounded-xl border px-4 py-3 text-left transition-all duration-300 hover:scale-[1.02] disabled:cursor-default ${
+                                            showAnswer && option === quizQuestions[currentQuestion].answer
+                                                ? "border-green-500 bg-green-500/15"
+                                                : showAnswer && option === selectedAnswer
+                                                ? "border-red-500 bg-red-500/15"
+                                                : "border-[#91A8D0]/30 hover:bg-[#91A8D0]/10"
+                                        }`}
+                                    >
+                                        {option}
+                                        {showAnswer && option === quizQuestions[currentQuestion].answer && " ✓"}
+                                        {showAnswer && option === selectedAnswer && option !== quizQuestions[currentQuestion].answer && " ✕"}
+                                    </button>
+                                ))}
+                            </div>
+
+                            {showAnswer && (
+                                <div className="chaos-reveal mt-5 text-center">
+                                    <p className="font-semibold">
+                                        {selectedAnswer === quizQuestions[currentQuestion].answer
+                                            ? "Correct! You're a certified CARAT! 💎"
+                                            : "Not quite! Time for another GoSe marathon. 😭"}
+                                    </p>
+
+                                    <button
+                                        type="button"
+                                        onClick={generateQuizQuestion}
+                                        className="mt-5 rounded-full bg-gradient-to-r from-[#F7CAC9] to-[#91A8D0] px-6 py-3 font-bold text-black transition-all duration-300 hover:scale-105 active:scale-95"
+                                    >
+                                        Next Question →
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
+            )}
+        </div>
+
+        {/* Chaos Scenarios */}
+        
+        <div
+            className="rounded-3xl border border-[#F7CAC9]/40 p-6 md:p-8 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            style={{
+                backgroundColor: "var(--card-background)",
+                color: "var(--foreground)",
+            }}
+        >
+            <h2 className="text-2xl md:text-3xl font-bold text-[#F7CAC9] text-center">
+                💥 Chaos Scenarios
+            </h2>
+
+            <p className="mt-3 text-center opacity-70">
+                What would you do if SEVENTEEN dragged you into their chaos?
+            </p>
+
+            <button
+                type="button"
+                onClick={() => {
+                    if (showScenario) {
+                        setSelectedScenario(null);
+                    }
+
+                    setShowScenario(!showScenario);
+                }}
+                aria-expanded={showScenario}
+                className="mt-6 w-full rounded-full border border-[#F7CAC9]/50 px-6 py-3 font-semibold transition-all duration-300 hover:scale-[1.02] hover:bg-[#F7CAC9]/15 active:scale-95"
+            >
+                {showScenario ? "Close Scenarios ↑" : "Enter the Chaos ↓"}
+            </button> 
+
+            {showScenario && (
+                <div className="chaos-reveal mt-6 text-center">
+
+                    <button
+                        type="button"
+                        onClick={generateScenario}
+                        className="rounded-full bg-gradient-to-r from-[#F7CAC9] to-[#91A8D0] px-8 py-3 font-bold text-black transition-all duration-300 hover:scale-105 active:scale-95"
+                    >
+                        Give Me a Scenario! 💀
+                    </button>
+
+                    {selectedScenario && (
+                        <div
+                            className="chaos-reveal relative mt-8 rounded-2xl border border-[#F7CAC9]/30 p-6"
+                            style={{
+                                backgroundColor: "var(--background)",
+                                color: "var(--foreground)",
+                            }}
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setSelectedScenario(null)}
+                                aria-label="Close selected scenario"
+                                className="absolute right-4 top-3 rounded-full px-3 py-1 opacity-60 transition hover:bg-[#F7CAC9]/20 hover:opacity-100"
+                            >
+                                ✕
+                            </button>
+
+                            <p className="text-sm font-semibold text-[#F7CAC9]">
+                                YOUR CHAOS SITUATION
+                            </p>
+
+                            <p className="mt-5 text-lg font-medium">
+                                {selectedScenario}
+                            </p>
+
+                            <p className="mt-4 text-sm opacity-60">
+                                Choose your next move wisely. Or don't. 😭
+                            </p>
+                        </div>
+                    )}
+                </div>
+            )}
+        </div>
+    </div>
     </main>
   );
 }
