@@ -1,0 +1,209 @@
+/* =========================================
+   MUSIC SURVIVAL GUIDE — UI SETTINGS
+   Change these values to customize the UI.
+========================================= */
+
+.music-page {
+  --music-motion-duration: 280ms;
+  --music-motion-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --music-pink: #F7CAC9;
+  --music-blue: #91A8D0;
+
+  --music-card-radius: 22px;
+  --music-card-border: color-mix(
+    in srgb,
+    var(--music-blue) 30%,
+    transparent
+  );
+
+  --music-card-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* Reusable smooth transitions */
+
+.music-motion {
+  transition:
+    transform var(--music-motion-duration) var(--music-motion-easing),
+    background-color var(--music-motion-duration) ease,
+    border-color var(--music-motion-duration) ease,
+    box-shadow var(--music-motion-duration) ease,
+    opacity var(--music-motion-duration) ease;
+}
+
+/* Album cards */
+
+.music-album {
+  background: var(--card-background, var(--background));
+  border: 1px solid var(--music-card-border);
+  border-radius: var(--music-card-radius);
+  overflow: hidden;
+  box-shadow: var(--music-card-shadow);
+  animation: music-fade-up 500ms ease both;
+}
+
+.music-album:hover {
+  border-color: var(--music-pink);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(145, 168, 208, 0.12);
+}
+
+.music-album-trigger {
+  width: 100%;
+  text-align: left;
+  padding: 24px;
+  transition:
+    background-color var(--music-motion-duration) ease;
+}
+
+.music-album-trigger:hover {
+  background: color-mix(
+    in srgb,
+    var(--music-blue) 9%,
+    transparent
+  );
+}
+
+/* Song cards */
+
+.music-track {
+  padding: 18px;
+  border-radius: 15px;
+  border: 1px solid var(--music-card-border);
+  background: color-mix(
+    in srgb,
+    var(--background) 85%,
+    var(--music-blue) 15%
+  );
+  transition:
+    transform var(--music-motion-duration) var(--music-motion-easing),
+    border-color var(--music-motion-duration) ease,
+    background-color var(--music-motion-duration) ease;
+}
+
+.music-track:hover {
+  transform: translateX(5px);
+  border-color: var(--music-pink);
+}
+
+/* Timeline year headings */
+
+.music-year {
+  color: var(--music-pink);
+  letter-spacing: -0.04em;
+  animation: music-fade-up 450ms ease both;
+}
+
+/* Search and filter panel */
+
+.music-filter-panel {
+  background: var(--card-background, var(--background));
+  border: 1px solid var(--music-card-border);
+  border-radius: var(--music-card-radius);
+  box-shadow: var(--music-card-shadow);
+}
+
+/* Genre badges */
+
+.music-genre {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    transform var(--music-motion-duration) ease,
+    background-color var(--music-motion-duration) ease;
+}
+
+.music-genre:hover {
+  transform: translateY(-2px);
+}
+
+/* Entrance animation */
+
+@keyframes music-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .music-page *,
+  .music-page *::before,
+  .music-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .music-album:hover,
+  .music-track:hover {
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   GENRE EXPLORER
+========================================= */
+
+.music-genre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
+}
+
+.music-genre-card {
+  padding: 20px 16px;
+  border: 1px solid var(--music-card-border);
+  border-radius: 18px;
+  background: var(--card-background, var(--background));
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    transform var(--music-motion-duration) var(--music-motion-easing),
+    border-color var(--music-motion-duration) ease,
+    background-color var(--music-motion-duration) ease,
+    box-shadow var(--music-motion-duration) ease;
+}
+
+.music-genre-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--music-pink);
+  box-shadow: 0 10px 25px rgba(145, 168, 208, 0.12);
+}
+
+.music-genre-card.active {
+  border-color: var(--music-pink);
+  background: color-mix(
+    in srgb,
+    var(--music-pink) 13%,
+    var(--card-background, var(--background))
+  );
+}
+
+.music-genre-count {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-genre-card:hover {
+    transform: none;
+  }
+}
+
