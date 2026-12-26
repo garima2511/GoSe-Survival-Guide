@@ -5,6 +5,7 @@ import { useState } from "react";
 import ThemeToggle from "../ThemeToggle";
 import { songs } from "../data/music/songs";
 import "./music-ui.css";
+import DiscographyTimeline from "./DiscographyTimeline";
 
 export default function MusicPage() {
   const [search, setSearch] = useState("");
@@ -219,6 +220,10 @@ export default function MusicPage() {
           </div>
 
         </section>
+
+        {/* CINEMATIC 3D DISCOGRAPHY */}
+
+        <DiscographyTimeline songs={songs} />
 
         {/* Timeline Heading */}
 

@@ -207,3 +207,461 @@
   }
 }
 
+
+/* =========================================
+   CINEMATIC 3D DISCOGRAPHY TIMELINE
+========================================= */
+
+.music-discography {
+  --music-album-step: 190px;
+
+  position: relative;
+  padding: 65px 0;
+  margin: 30px 0 70px;
+  overflow: hidden;
+}
+
+/* Heading */
+
+.music-discography-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.music-discography-heading p {
+  color: var(--music-blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  margin-bottom: 14px;
+}
+
+.music-discography-heading h2 {
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(
+    90deg,
+    var(--music-pink),
+    var(--music-blue)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.music-discography-heading span {
+  display: block;
+  margin-top: 12px;
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+/* Navigation */
+
+.music-timeline-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.music-timeline-controls button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--music-card-border);
+  color: var(--music-pink);
+  background: var(--card-background, var(--background));
+  font-size: 20px;
+  transition: all var(--music-motion-duration) ease;
+}
+
+.music-timeline-controls button:hover:not(:disabled) {
+  background: var(--music-pink);
+  color: #171717;
+  transform: scale(1.1);
+}
+
+.music-timeline-controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.music-timeline-controls span {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  opacity: 0.65;
+}
+
+/* 3D Stage */
+
+.music-3d-stage {
+  position: relative;
+  height: 370px;
+  perspective: 1100px;
+  perspective-origin: center 45%;
+  overflow: hidden;
+}
+
+.music-3d-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Floating Albums */
+
+.music-3d-album {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+
+  width: 210px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+
+  cursor: pointer;
+  transform-style: preserve-3d;
+
+  transform:
+    translateX(-50%)
+    translateX(
+      calc(var(--album-offset) * var(--music-album-step))
+    )
+    translateZ(
+      calc(var(--album-depth) * -1px)
+    )
+    rotateY(
+      calc(var(--album-offset) * -12deg)
+    )
+    scale(var(--album-scale));
+
+  transition:
+    transform 550ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 450ms ease,
+    filter 450ms ease;
+
+  filter: brightness(0.72);
+}
+
+.music-3d-album.active {
+  filter: brightness(1);
+}
+
+.music-3d-album:hover {
+  filter: brightness(1.1);
+}
+
+.music-3d-album:focus-visible {
+  outline: 2px solid var(--music-pink);
+  outline-offset: 6px;
+}
+
+/* Temporary Album Artwork */
+
+.music-album-artwork {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid rgba(247, 202, 201, 0.4);
+  border-radius: 14px;
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(247, 202, 201, 0.4),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(145, 168, 208, 0.35),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #25202b,
+      #10111d 65%,
+      #29202b
+    );
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.25),
+    inset 0 0 30px rgba(247, 202, 201, 0.08);
+}
+
+.music-3d-album.active .music-album-artwork {
+  box-shadow:
+    0 0 35px rgba(247, 202, 201, 0.25),
+    0 20px 55px rgba(0, 0, 0, 0.3);
+}
+
+.music-artwork-symbol {
+  font-size: 45px;
+  color: var(--music-pink);
+  margin-bottom: 20px;
+}
+
+.music-artwork-title {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  font-weight: 800;
+  color: white;
+}
+
+.music-artwork-album {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--music-pink);
+  text-align: center;
+  padding: 10px;
+}
+
+.music-artwork-year {
+  position: absolute;
+  bottom: 15px;
+  color: white;
+  opacity: 0.65;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+/* Album Labels */
+
+.music-3d-album-name {
+  display: block;
+  margin-top: 15px;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+}
+
+.music-3d-album-year {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  opacity: 0.55;
+  text-align: center;
+}
+
+/* Timeline */
+
+.music-timeline-line {
+  position: absolute;
+  bottom: 13px;
+  left: 10%;
+  right: 10%;
+
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--music-blue),
+    var(--music-pink),
+    transparent
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.music-timeline-marker {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 2px solid var(--music-blue);
+  border-radius: 50%;
+  background: var(--background);
+  cursor: pointer;
+
+  transition:
+    transform 300ms ease,
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.music-timeline-marker.active {
+  transform: scale(1.7);
+  background: var(--music-pink);
+  border-color: var(--music-pink);
+  box-shadow: 0 0 15px var(--music-pink);
+}
+
+/* Selected Album */
+
+.music-selected-album {
+  text-align: center;
+  margin-top: 30px;
+  animation: music-fade-up 450ms ease both;
+}
+
+.music-selected-album p {
+  color: var(--music-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.music-selected-album h3 {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--music-pink);
+  margin: 8px 0;
+}
+
+.music-selected-album span {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .music-discography {
+    --music-album-step: 125px;
+    padding: 40px 0;
+  }
+
+  .music-3d-stage {
+    height: 310px;
+  }
+
+  .music-3d-album {
+    width: 155px;
+  }
+
+  .music-album-artwork {
+    border-radius: 10px;
+  }
+
+  .music-artwork-symbol {
+    font-size: 32px;
+  }
+
+  .music-3d-album-name {
+    font-size: 12px;
+  }
+
+  .music-selected-album h3 {
+    font-size: 22px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .music-3d-album,
+  .music-timeline-marker,
+  .music-timeline-controls button {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================
+   FLOATING CINEMATIC ALBUM EFFECT
+========================================= */
+
+.music-3d-stage {
+  cursor: grab;
+  perspective: 1400px;
+}
+
+.music-3d-stage:active {
+  cursor: grabbing;
+}
+
+.music-3d-track {
+  transform-style: preserve-3d;
+}
+
+.music-3d-album {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, translate;
+  animation: albumFloat 5s ease-in-out infinite;
+  transition:
+    transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 650ms ease,
+    opacity 650ms ease;
+}
+
+/* Give each album a slightly different floating rhythm */
+.music-3d-album:nth-child(2n) {
+  animation-delay: -1.5s;
+}
+
+.music-3d-album:nth-child(3n) {
+  animation-delay: -3s;
+}
+
+/* The selected album floats a little more prominently */
+.music-3d-album.active {
+  filter: brightness(1.08) drop-shadow(0 18px 25px rgba(145, 168, 208, 0.25));
+}
+
+/* Gentle lift when the mouse is directly over a cover */
+.music-3d-album:hover {
+  translate: 0 -14px;
+  filter: brightness(1.12) drop-shadow(0 20px 30px rgba(247, 202, 201, 0.3));
+}
+
+@keyframes albumFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* Mouse instruction */
+.music-mouse-hint {
+  margin: 4px auto 18px;
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--foreground);
+  opacity: 0.58;
+}
+
+/* Touchscreen users can tap the album covers */
+@media (hover: none) {
+  .music-mouse-hint {
+    font-size: 0.65rem;
+  }
+
+  .music-3d-album:hover {
+    translate: none;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .music-3d-album,
+  .music-3d-album:nth-child(2n),
+  .music-3d-album:nth-child(3n) {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .music-3d-album:hover {
+    translate: none;
+  }
+}
